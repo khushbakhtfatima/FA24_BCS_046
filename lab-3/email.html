@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drill 3: Email Validator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Email</h1>
+  <input type="text" id="email" placeholder="you@example.com">
+  <div id="message"></div>
+  <script>
+    const emailInput = document.getElementById("email");
+    const message = document.getElementById("message");
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    emailInput.addEventListener("input", () => {
+      const value = emailInput.value.trim();
+      message.className = "";
+      if (value === "") {
+        message.textContent = "";
+      } else if (emailPattern.test(value)) {
+        message.classList.add("ok");
+        message.textContent = " Valid email address";
+      } else {
+        message.classList.add("error");
+        message.textContent = "Enter a valid email, like name@example.com";
+      }
+    });
+  </script>
+</body>
+</html>

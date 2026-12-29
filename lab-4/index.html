@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+    li { padding: .5rem 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <p id="status">Loading…</p>
+  <ul id="list"></ul>
+
+  <script>
+    async function loadProducts() {
+      const status = document.getElementById('status');
+      const list = document.getElementById('list');
+      try {
+        const res = await fetch('/api/products');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const products = await res.json();
+        for (const p of products) {
+          const li = document.createElement('li');
+          li.textContent = `${p.name}: Rs ${p.price.toLocaleString('en-PK')} (${p.inStock ? 'in stock' : 'out of stock'})`;
+          list.appendChild(li);
+        }
+        status.textContent = `${products.length} products loaded`;
+      } catch (err) {
+        status.textContent = `Could not load products: ${err.message}`;
+      }
+    }
+    loadProducts();
+  </script>
+</body>
+</html>

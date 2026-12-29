@@ -13,6 +13,17 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', shopRoutes);
 
+// Unknown URL: 404
+app.use((req, res) => {
+    res.status(404).render('404', { title: 'Page not found', message: 'Page not found' });
+});
+
+// Error handler (4 parameters), sab se aakhir mein
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).render('500', { title: 'Server error' });
+});
+
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log('Connected to MongoDB');

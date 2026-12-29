@@ -1,14 +1,22 @@
 const express = require('express');
+const mongoose = require('mongoose');
+const Product = require('../models/Product');
 const router = express.Router();
 
-// Home page
-router.get('/', (req, res) => {
-    res.render('index', { title: 'My Store' });
+router.get('/', async (req, res) => {
+    const products = await Product.find();
+    res.render('index', { title: 'My Store', products });
 });
 
-// Product page (database se data Task 3 mein aayega)
-router.get('/products/:id', (req, res) => {
-    res.render('product', { title: 'Product Details' });
+router.get('/products/:id', async (req, res) => {
+    let product = null;
+    if (mongoose.isValidObjectId(req.params.id)) {
+        product = await Product.findById(req.params.id);
+    }
+    if (!product) {
+        return res.status(404).render('404', { title: 'Product not found', message: 'Product not found' });
+    }
+    res.render('product', { title: product.name, product });
 });
 
 module.exports = router;

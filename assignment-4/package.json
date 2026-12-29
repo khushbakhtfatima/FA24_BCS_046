@@ -1,7 +1,0 @@
-{
-  "name": "mystore-server",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "node --env-file=.env server.js" },
-  "dependencies": { "bcryptjs": "^2.4.3", "express": "^5.1.0", "jsonwebtoken": "^9.0.2", "mongodb": "^6.12.0" }
-}

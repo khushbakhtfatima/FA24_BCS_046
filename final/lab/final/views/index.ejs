@@ -23,7 +23,9 @@
                         </div>
                     </a>
                     <div class="card-body pt-0 mt-auto">
-                        <button class="btn btn-outline-dark">Add to Cart</button>
+                        <form action="/cart/add/<%= product.id %>" method="POST">
+                            <button type="submit" class="btn btn-outline-dark">Add to Cart</button>
+                        </form>
                     </div>
                 </div></div>
             <% }) %>
